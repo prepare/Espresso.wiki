@@ -20,8 +20,12 @@ Marshal.GetFunctionPointerForDelegate can convert a delegate to a function point
 
 If you call Marshal.GetFunctionPointerForDelegate for it and store the returned IntPtr, then pass the IntPtr to the function you are going to call, like so:
 
-    IntPtr printIntegerCallback = Marshal.GetFunctionPointerForDelegate( new     Lib.PrintInteger(MyPrintInteger)); 
-GC.Collect(); 
-GC.WaitForPendingFinalizers(); 
-GC.Collect(); 
-CallDelegateDirectly(printIntegerCallback);
+    IntPtr printIntegerCallback = Marshal.GetFunctionPointerForDelegate( new     
+    Lib.PrintInteger(MyPrintInteger));
+    GC.Collect(); 
+    GC.WaitForPendingFinalizers(); 
+    GC.Collect(); 
+    CallDelegateDirectly(printIntegerCallback);
+
+It is possible that the delegate will be collected before you call CallDelegateDirectly, and you will get an MDA error that CallbackOnCollectedDelegate was detected. To fix that, you can either store a reference to the delegate in memory or allocate a GC handle.
+If native code returns an unmanaged function pointer to the CLR, it is the responsibility of native code to keep the actual function code around. Usually this isn't a problem unless the code is in a dynamically loaded DLL or generated on the fly.
