@@ -1,5 +1,5 @@
  
-[from msdn ...](https://msdn.microsoft.com/en-us/magazine/cc164193.aspx)
+[from msdn https://msdn.microsoft.com/en-us/magazine/cc164193.aspx](https://msdn.microsoft.com/en-us/magazine/cc164193.aspx)
 
 
 The CLR allows you to pass a delegate to the unmanaged world so that it can call the delegate as an unmanaged function pointer. In fact, what's happening is that the CLR creates a thunk, which forwards the calls from native code to the actual delegate, then to the real function (see Figure 10).
