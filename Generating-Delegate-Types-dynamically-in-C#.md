@@ -4,7 +4,11 @@
 
 The simplest way would be to use the existing Func family of delegates.
 
-Use typeof(Func<,,,,>).MakeGenericType(...). For example, for your int Del2(int, int, string, int) type:
+Use 
+
+    typeof(Func<,,,,>).MakeGenericType(...).
+
+For example, for your int Del2(int, int, string, int) type:
 
     using System;
 
