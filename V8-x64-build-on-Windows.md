@@ -1,6 +1,6 @@
 When switch from x86 to x64, I found an error
 
-     fatal error LNK1112: module machine type 'x64' conflicts with target machine type 'X86')
+     fatal error LNK1112: module machine type 'x64' conflicts with target machine type 'X86'
 
 **Make sure icu's genccode is built for x64!**
 
