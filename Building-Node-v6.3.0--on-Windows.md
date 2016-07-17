@@ -1,8 +1,12 @@
-When switch from x86 to x64, I found an error
+As I build node v6.3.0, (on Win7 x64, VS2013 update3)
+
+When switch from x86 to x64, I found the following errors
+
+**1. ICU genccode arch mismatch**
 
      fatal error LNK1112: module machine type 'x64' conflicts with target machine type 'X86'
 
-**Make sure icu's genccode is built for x64!**
+TODO: **Make sure icu's genccode is built for x64!**
 
 note: 
 
@@ -22,7 +26,13 @@ see custom build line ...
      </CustomBuild>
      
 
-replace genccode x86 version with
+replace genccode x86 version with  newly built x64 genccode version
 
-newly built x64 genccode version
+----
+**2. Release mode:  unrecognized flag '-archSSE2' in 'p2'** on v8_base0, v8_base1, v8_base2, v8_base3 projects
+ 
+open the project file in _release_ section , you will see
+    
+     ENABLE_DISASSEMBLER; 
 
+TODO: **remove it** , when we are in _release_ mode
