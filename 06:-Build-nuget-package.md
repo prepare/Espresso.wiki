@@ -1,6 +1,10 @@
 .. developing ...
 
-see https://github.com/prepare/Espresso/tree/master/espr_build_nuget
+see 
+
+https://github.com/prepare/Espresso/tree/master/espr_build_nuget
+
+https://github.com/prepare/Espresso/blob/master/espr_build_nuget/Program.cs
 
 key note:
 
