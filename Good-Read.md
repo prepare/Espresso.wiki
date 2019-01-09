@@ -1,1 +1,1 @@
-https://v8.dev/blog/fast-async
+Faster async functions and promises  https://v8.dev/blog/fast-async
